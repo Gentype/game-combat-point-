@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PSX-CS — Counter-Strike 1.6 × PSX × Cartoon 4D</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================== MAIN MENU ================== -->
+  <div id="screen-menu" class="screen show">
+    <div class="psx-frame">
+      <h1 class="title">PSX-CS</h1>
+      <p class="subtitle">Counter-Strike 1.6 × PSX × Cartoon 4D</p>
+
+      <button id="btn-play" class="btn big">ИГРАТЬ</button>
+
+      <div class="footer-note">v0.1 · low-poly demo · WebGL2</div>
+    </div>
+  </div>
+
+  <!-- ================== LOBBY (Online/Offline/Join) ================== -->
+  <div id="screen-lobby" class="screen">
+    <div class="psx-frame">
+      <h2 class="title-sm">ВЫБОР РЕЖИМА</h2>
+
+      <div class="lobby-grid">
+        <div class="card">
+          <h3>СОЗДАТЬ ОНЛАЙН КОМНАТУ</h3>
+          <p>Сгенерируем 6-значный код. Пригласи друга.</p>
+          <button id="btn-create-room" class="btn">СОЗДАТЬ</button>
+        </div>
+
+        <div class="card">
+          <h3>ПРИСОЕДИНИТЬСЯ ПО КОДУ</h3>
+          <input id="input-room-code" maxlength="6" placeholder="ABC123" />
+          <button id="btn-join-room" class="btn">ВОЙТИ</button>
+        </div>
+
+        <div class="card">
+          <h3>ОФФЛАЙН С БОТАМИ</h3>
+          <p>Локальный матч CT vs T. Без сети.</p>
+          <button id="btn-offline" class="btn">ОФФЛАЙН</button>
+        </div>
+      </div>
+
+      <div class="settings">
+        <label>Сложность ботов:</label>
+        <div class="seg">
+          <button data-diff="easy"   class="seg-btn">EASY</button>
+          <button data-diff="medium" class="seg-btn active">MEDIUM</button>
+          <button data-diff="hard"   class="seg-btn">HARD</button>
+        </div>
+      </div>
+
+      <button id="btn-back-menu" class="btn small ghost">НАЗАД</button>
+    </div>
+  </div>
+
+  <!-- ================== ROOM (waiting) ================== -->
+  <div id="screen-room" class="screen">
+    <div class="psx-frame">
+      <h2 class="title-sm">КОМНАТА</h2>
+      <p>Код для друзей:</p>
+      <div id="room-code-display" class="code-box">------</div>
+
+      <div id="player-list" class="player-list"></div>
+
+      <button id="btn-start-match" class="btn">НАЧАТЬ МАТЧ</button>
+      <button id="btn-leave-room" class="btn small ghost">ВЫЙТИ</button>
+    </div>
+  </div>
+
+  <!-- ================== HUD (in game) ================== -->
+  <div id="screen-game" class="screen game">
+    <canvas id="gl"></canvas>
+
+    <div class="hud">
+      <div class="hud-row top">
+        <div id="hud-team-ct" class="team-block ct">
+          <span class="label">CT</span><span id="score-ct" class="score">0</span>
+        </div>
+        <div id="hud-timer" class="timer">1:55</div>
+        <div id="hud-team-t" class="team-block t">
+          <span class="label">T</span><span id="score-t" class="score">0</span>
+        </div>
+      </div>
+
+      <div class="hud-row bottom">
+        <div class="hud-stats">
+          <span>HP <b id="hud-hp">100</b></span>
+          <span>AMMO <b id="hud-ammo">30</b></span>
+          <span>K/D <b id="hud-kd">0/0</b></span>
+        </div>
+        <div id="hud-msg" class="hud-msg"></div>
+      </div>
+
+      <!-- Crosshair -->
+      <div class="crosshair">
+        <div class="cx-h"></div><div class="cx-v"></div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="pause">
+      <div class="psx-frame">
+        <h2 class="title-sm">ПАУЗА</h2>
+        <button id="btn-resume" class="btn">ПРОДОЛЖИТЬ</button>
+        <button id="btn-exit-match" class="btn small ghost">ВЫЙТИ В МЕНЮ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast/notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ================== LIBS ================== -->
+  <!-- three.js (ES modules via importmap) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three":         "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Backend URL for the deployed Socket.IO server. Change this if you host
+       the server yourself. The client will still work in offline mode if the
+       backend is unreachable. -->
+  <script>window.PSX_BACKEND = "https://app-bkxdyafk.fly.dev";</script>
+
+  <!-- Socket.IO client (served by CDN). Will work even if backend not available (offline mode). -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+  <!-- ================== APP ================== -->
+  <script type="module" src="js/ui_menu.js"></script>
+  <script type="module" src="js/network.js"></script>
+  <script type="module" src="js/ai_bots.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

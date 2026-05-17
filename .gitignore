@@ -1,0 +1,15 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# node
+node_modules/
+# editor
+.vscode/
+.DS_Store
+# logs
+*.log
+# secrets
+.env
+.env.*

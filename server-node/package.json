@@ -1,0 +1,14 @@
+{
+  "name": "psx-cs-server",
+  "version": "0.1.0",
+  "description": "Socket.IO server for psx-cs (Counter-Strike × PSX × Cartoon 4D)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev":   "node server.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.7.5"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,284 @@
+/* ============================================================
+   PSX-CS UI — стилизация под PS1/CS 1.6 интерфейс
+   ============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #d6e0bd;
+  font-family: "VT323", "Courier New", ui-monospace, monospace;
+  overflow: hidden;
+  image-rendering: pixelated;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Vignette / CRT‑like overlay поверх всего */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.0) 0px, rgba(0,0,0,0.0) 2px, rgba(0,0,0,0.18) 3px);
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+/* ============================================================
+   Screens
+   ============================================================ */
+.screen {
+  position: fixed; inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, #1a3a23 0%, #07140b 60%, #000 100%);
+}
+.screen.show { display: flex; }
+.screen.game { background: #000; }
+
+/* Carcass рамка из CS 1.6 */
+.psx-frame {
+  background: #1a2a14;
+  border: 2px solid #6a8a3a;
+  box-shadow:
+    inset 0 0 0 1px #0e1a0a,
+    inset 0 0 0 3px #2a3a1a,
+    0 0 30px rgba(120,200,80,0.15);
+  padding: 28px 36px;
+  min-width: 380px;
+  text-align: center;
+}
+
+.title {
+  font-size: 64px;
+  letter-spacing: 8px;
+  color: #cbe45f;
+  text-shadow: 2px 2px 0 #000, 4px 4px 0 rgba(0,0,0,0.6);
+  margin-bottom: 8px;
+}
+.title-sm {
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: #cbe45f;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 16px;
+}
+.subtitle {
+  font-size: 18px;
+  color: #9eb070;
+  margin-bottom: 30px;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  background: linear-gradient(#3a5020, #1f2c10);
+  color: #f0e9b8;
+  border: 2px solid #6a8a3a;
+  font-family: inherit;
+  font-size: 22px;
+  letter-spacing: 3px;
+  padding: 10px 28px;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #000;
+  transition: filter .08s;
+  margin: 6px 4px;
+}
+.btn:hover { filter: brightness(1.2); }
+.btn:active { transform: translate(1px, 1px); }
+.btn.big { font-size: 32px; padding: 18px 60px; margin-top: 20px; }
+.btn.small { font-size: 16px; padding: 6px 14px; }
+.btn.ghost {
+  background: transparent;
+  border-color: #4a6a2a;
+  color: #9eb070;
+}
+
+input[type=text], input:not([type]) {
+  background: #0a1404;
+  border: 2px solid #6a8a3a;
+  color: #f0e9b8;
+  font-family: inherit;
+  font-size: 24px;
+  padding: 6px 10px;
+  letter-spacing: 4px;
+  text-align: center;
+  width: 100%;
+  margin: 6px 0;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Lobby grid
+   ============================================================ */
+.lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+.card {
+  background: #0e1a0a;
+  border: 1px solid #4a6a2a;
+  padding: 14px;
+  text-align: center;
+}
+.card h3 {
+  color: #cbe45f;
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 14px;
+  color: #9eb070;
+  margin-bottom: 8px;
+}
+
+.settings {
+  margin: 12px 0;
+  font-size: 16px;
+}
+.seg { display: inline-flex; gap: 4px; margin-left: 8px; }
+.seg-btn {
+  background: #1a2a14;
+  color: #9eb070;
+  border: 1px solid #4a6a2a;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.seg-btn.active { background: #3a5020; color: #f0e9b8; }
+
+/* Room code box */
+.code-box {
+  font-size: 56px;
+  letter-spacing: 12px;
+  color: #cbe45f;
+  background: #0a1404;
+  border: 2px solid #6a8a3a;
+  padding: 14px;
+  margin: 12px auto;
+  display: inline-block;
+}
+.player-list {
+  margin: 12px 0;
+  font-size: 18px;
+  color: #d6e0bd;
+}
+
+/* ============================================================
+   Game HUD
+   ============================================================ */
+#gl {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.hud {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: "VT323", monospace;
+}
+
+.hud-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; }
+.hud-row.top { background: linear-gradient(rgba(0,0,0,0.55), transparent); }
+.hud-row.bottom { background: linear-gradient(transparent, rgba(0,0,0,0.65)); }
+
+.team-block {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 24px;
+  text-shadow: 2px 2px 0 #000;
+}
+.team-block.ct .label { color: #6cc1ff; }
+.team-block.t  .label { color: #ff8a5b; }
+.team-block .score { color: #f0e9b8; font-size: 32px; }
+
+.timer { color: #cbe45f; font-size: 28px; text-shadow: 2px 2px 0 #000; }
+
+.hud-stats { display: flex; gap: 20px; font-size: 20px; }
+.hud-stats b { color: #cbe45f; }
+
+.hud-msg {
+  color: #f0e9b8;
+  font-size: 20px;
+  text-shadow: 1px 1px 0 #000;
+  text-align: right;
+  min-height: 20px;
+  flex: 1;
+  margin-left: 16px;
+}
+
+/* Crosshair (CS 1.6‑ish: тонкие штрихи с разрывом) */
+.crosshair {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px; height: 24px;
+}
+.cx-h, .cx-v {
+  position: absolute;
+  background: #5cff67;
+  box-shadow: 0 0 0 1px #000;
+}
+.cx-h { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-1px); }
+.cx-v { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-1px); }
+.cx-h::before, .cx-h::after,
+.cx-v::before, .cx-v::after { content: ""; }
+.crosshair::after {
+  /* центральное «окошко» */
+  content: "";
+  position: absolute; top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  transform: translate(-50%, -50%);
+  background: #000;
+}
+
+/* Pause overlay */
+.pause {
+  position: absolute; inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.7);
+}
+.pause.show { display: flex; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  background: #1a2a14;
+  border: 1px solid #6a8a3a;
+  color: #f0e9b8;
+  padding: 8px 18px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: 10000;
+}
+.toast.show { opacity: 1; }
+
+.footer-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #6a8a3a;
+  letter-spacing: 2px;
+}
